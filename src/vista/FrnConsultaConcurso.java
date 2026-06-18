@@ -10,6 +10,7 @@ import javax.swing.JOptionPane;
 
 import java.awt.Font;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import javax.swing.JScrollPane;
@@ -43,6 +44,7 @@ public class FrnConsultaConcurso extends JFrame implements ActionListener {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
+					UIManager.setLookAndFeel("com.jtattoo.plaf.acryl.AcrylLookAndFeel");
 					FrnConsultaConcurso frame = new FrnConsultaConcurso();
 					frame.setVisible(true);
 				} catch (Exception e) {

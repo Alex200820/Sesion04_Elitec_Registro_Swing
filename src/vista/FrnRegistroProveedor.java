@@ -19,6 +19,7 @@ import javax.swing.JOptionPane;
 
 import java.awt.Font;
 import javax.swing.JTextField;
+import javax.swing.UIManager;
 import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
@@ -44,6 +45,7 @@ public class FrnRegistroProveedor extends JFrame implements ActionListener {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
+					UIManager.setLookAndFeel("com.jtattoo.plaf.acryl.AcrylLookAndFeel");
 					FrnRegistroProveedor frame = new FrnRegistroProveedor();
 					frame.setVisible(true);
 				} catch (Exception e) {
@@ -122,7 +124,6 @@ public class FrnRegistroProveedor extends JFrame implements ActionListener {
 		// 1 Capturar datos
 		String nombre = txtNombre.getText();
 		String dni = txtDni.getText();
-
 		int indexTipo = cboTipo.getSelectedIndex();
 		int indexPais = cboPais.getSelectedIndex();
 

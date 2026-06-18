@@ -16,6 +16,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
 import entidad.Categoria;
@@ -42,6 +43,7 @@ public class FrnRegistraCliente extends JFrame implements ActionListener, KeyLis
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
+					UIManager.setLookAndFeel("com.jtattoo.plaf.acryl.AcrylLookAndFeel");
 					FrnRegistraCliente frame = new FrnRegistraCliente();
 					frame.setVisible(true);
 				} catch (Exception e) {
@@ -148,8 +150,12 @@ public class FrnRegistraCliente extends JFrame implements ActionListener, KeyLis
 		cliente.setCategoria(objCategoria);
 		
 		//4 Llamar a ClienteModel para registrar el cliente
-	
-		int resultado = model.insertaCliente(cliente);
+		
+	    //ConSQL
+		//int resultado = model.insertaCliente(cliente);
+		
+		//Con Stored Procedure
+		int resultado = model.insertaClienteConStoredProcedure(cliente);
 
         // 4. Mensaje
         if (resultado > 0) {
